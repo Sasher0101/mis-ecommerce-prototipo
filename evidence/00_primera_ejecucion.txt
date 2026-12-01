@@ -1,0 +1,30 @@
+PASS tests/integration/flujos.test.js
+PASS tests/unit/orders.test.js
+PASS tests/unit/services.test.js
+FAIL tests/nonfunctional/seguridad.test.js
+  ● CP-N03 Entradas maliciosas (inyección SQL y XSS) › cuerpo demasiado grande se rechaza
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 413
+    Received: 500
+
+      28 |   test('cuerpo demasiado grande se rechaza', async () => {
+      29 |     const res = await request(app).post('/api/clientes').send({ email: 'a@b.com', password: 'Clave1234', name: 'x'.repeat(60000) });
+    > 30 |     expect(res.status).toBe(413);
+         |                        ^
+      31 |   });
+      32 |   test('las respuestas incluyen cabeceras de protección y no revelan el framework', async () => {
+      33 |     const res = await request(app).get('/api/salud');
+
+      at Object.toBe (tests/nonfunctional/seguridad.test.js:30:24)
+
+PASS tests/unit/auth.test.js
+PASS tests/unit/cart.test.js
+PASS tests/unit/validators.test.js
+
+Test Suites: 1 failed, 6 passed, 7 total
+Tests:       1 failed, 86 passed, 87 total
+Snapshots:   0 total
+Time:        7.946 s
+Ran all test suites.

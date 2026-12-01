@@ -1,0 +1,34 @@
+{
+  "name": "mis-ecommerce-prototipo",
+  "version": "1.0.0",
+  "description": "Prototipo de referencia de MIS E-COMMERCE para el curso Calidad y Pruebas de Software (UPSJB, 2026-II)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "test:unit": "jest tests/unit --runInBand",
+    "test:integration": "jest tests/integration --runInBand",
+    "test:nf": "jest tests/nonfunctional --runInBand",
+    "coverage": "jest --coverage --runInBand",
+    "lint": "eslint src tools",
+    "dup": "jscpd src --min-lines 5 --reporters console",
+    "html": "html-validate public/index.html",
+    "load": "node tools/load-test.js",
+    "pipeline": "bash scripts/pipeline.sh"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "autocannon": "^9.0.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0",
+    "html-validate": "^11.23.0",
+    "jest": "^30.5.2",
+    "jscpd": "^5.4.3",
+    "supertest": "^7.3.2"
+  }
+}

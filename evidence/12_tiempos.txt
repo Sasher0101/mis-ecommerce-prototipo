@@ -1,0 +1,2 @@
+completa: 7.905368165 s
+seleccion (4 de 7 archivos): 8.063705553 s

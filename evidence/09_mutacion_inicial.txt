@@ -1,0 +1,17 @@
+M1 detectado (1 pruebas fallan) - límite de longitud de contraseña
+M2 SOBREVIVIÓ (0 pruebas fallan) - límite de longitud de correo
+M3 detectado (1 pruebas fallan) - máximo por producto
+M4 detectado (1 pruebas fallan) - tope por inventario
+M5 detectado (1 pruebas fallan) - pago solo si está registrado
+M6 detectado (1 pruebas fallan) - transición registrado→enviado
+M7 detectado (8 pruebas fallan) - control de acceso a pedidos
+M8 detectado (1 pruebas fallan) - rechazo de pago
+M9 detectado (1 pruebas fallan) - devolución de stock al anular
+M10 detectado (2 pruebas fallan) - bloqueo por intentos
+M11 detectado (3 pruebas fallan) - escape del nombre
+M12 detectado (3 pruebas fallan) - rango de fechas
+M13 detectado (1 pruebas fallan) - solo pedidos pagados en reportes
+M14 SOBREVIVIÓ (0 pruebas fallan) - equivalente (no cambia el comportamiento)
+M15 detectado (2 pruebas fallan) - cola de reintentos de WhatsApp
+M16 detectado (1 pruebas fallan) - cabecera X-Frame-Options
+Mutantes detectados: 14 de 16 (87.5 %)

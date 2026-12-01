@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MIS E-COMMERCE: tienda de tecnología, prototipo de referencia">
+  <title>MIS E-COMMERCE | Tecnología al instante</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#inicio"><span class="logo-mark" aria-hidden="true">M</span><span>MIS <b>E-COMMERCE</b></span></a>
+    <div class="search">
+      <label class="sr-only" for="buscar">Buscar producto</label>
+      <input id="buscar" type="search" placeholder="Buscar laptops, audio, accesorios…" autocomplete="off">
+    </div>
+    <nav class="nav-actions" aria-label="Acciones">
+      <button id="btn-tema" class="icon-btn" type="button" aria-label="Cambiar tema">🌙</button>
+      <button id="btn-admin" class="icon-btn" type="button" aria-label="Panel de administración" hidden>📊</button>
+      <button id="btn-pedidos" class="icon-btn" type="button" aria-label="Mis pedidos">📦</button>
+      <button id="btn-carrito" class="icon-btn" type="button" aria-label="Abrir carrito">🛒<span id="badge" class="badge" hidden>0</span></button>
+      <button id="btn-cuenta" class="btn btn-ghost" type="button">Ingresar</button>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Envíos y recojo en Chincha</p>
+        <h1>Tecnología que llega <span class="grad">cuando la necesitas</span></h1>
+        <p class="lead">Compra, paga y sigue tu pedido en tiempo real. Confirmación inmediata por WhatsApp y un asistente listo para ayudarte.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+          <button id="btn-hero-chat" class="btn btn-ghost" type="button">Hablar con el asistente</button>
+        </div>
+        <ul class="stats">
+          <li><b id="stat-prod">12</b><span>productos</span></li>
+          <li><b>3&nbsp;s</b><span>respuesta máxima</span></li>
+          <li><b>24/7</b><span>asistente</span></li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb o1"></div><div class="orb o2"></div>
+        <div class="float-card c1">💻<span>Laptops</span></div>
+        <div class="float-card c2">🎧<span>Audio</span></div>
+        <div class="float-card c3">⚡<span>Pago seguro</span></div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog" aria-labelledby="t-cat">
+      <div class="section-head">
+        <h2 id="t-cat">Catálogo</h2>
+        <div class="tools">
+          <div id="chips" class="chips" role="group" aria-label="Categorías"></div>
+          <label class="sr-only" for="orden">Ordenar por</label>
+          <select id="orden">
+            <option value="nombre">Nombre</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="features" aria-label="Ventajas">
+      <article><span aria-hidden="true">🔒</span><h3>Compra protegida</h3><p>Datos cifrados y bloqueo ante intentos sospechosos de acceso.</p></article>
+      <article><span aria-hidden="true">💬</span><h3>Aviso por WhatsApp</h3><p>Recibes el número de pedido y el total apenas se confirma el pago.</p></article>
+      <article><span aria-hidden="true">🚚</span><h3>Seguimiento claro</h3><p>Del registro a la entrega, con cada estado a la vista.</p></article>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo de referencia para el curso Calidad y Pruebas de Software · UPSJB 2026-II · Tarjeta de prueba: 4111 1111 1111 1111</footer>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <aside id="cart" class="drawer" aria-label="Carrito" inert>
+    <div class="drawer-head"><h2>Tu carrito</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar">✕</button></div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div id="cart-empty" class="empty">Tu carrito está vacío.<br>Agrega algo del catálogo.</div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Total</span><b id="cart-total">S/ 0.00</b></div>
+      <label for="entrega">Entrega</label>
+      <select id="entrega">
+        <option value="recojo en tienda">Recojo en tienda</option>
+        <option value="delivery">Delivery</option>
+      </select>
+      <div id="dir-wrap" hidden>
+        <label for="direccion">Dirección completa</label>
+        <input id="direccion" type="text" placeholder="Jr. Lima 456, Chincha">
+      </div>
+      <button id="btn-pedido" class="btn btn-primary block" type="button">Crear pedido</button>
+    </div>
+  </aside>
+
+  <aside id="orders" class="drawer" aria-label="Mis pedidos" inert>
+    <div class="drawer-head"><h2>Mis pedidos</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar">✕</button></div>
+    <ul id="orders-list" class="orders-list"></ul>
+    <div id="orders-empty" class="empty">Aún no tienes pedidos.</div>
+  </aside>
+
+  <dialog id="dlg-auth" aria-labelledby="t-auth">
+    <div class="dlg-head"><h2 id="t-auth">Bienvenido</h2><button class="icon-btn" type="button" data-dlg-close aria-label="Cerrar">✕</button></div>
+    <div class="tabs" role="group" aria-label="Modo de acceso">
+      <button id="tab-login" class="tab active" type="button">Iniciar sesión</button>
+      <button id="tab-reg" class="tab" type="button">Crear cuenta</button>
+    </div>
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" autocomplete="email" placeholder="tu@correo.com">
+    <div id="nombre-wrap" hidden>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
+    </div>
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password" autocomplete="current-password" placeholder="8+ caracteres, mayúscula y número">
+    <p id="auth-msg" class="form-msg" role="status"></p>
+    <button id="btn-auth" class="btn btn-primary block" type="button">Entrar</button>
+  </dialog>
+
+  <dialog id="dlg-pago" aria-labelledby="t-pago">
+    <div class="dlg-head"><h2 id="t-pago">Pagar pedido</h2><button class="icon-btn" type="button" data-dlg-close aria-label="Cerrar">✕</button></div>
+    <p id="pago-resumen" class="pay-sum"></p>
+    <label for="tarjeta">Número de tarjeta</label>
+    <input id="tarjeta" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4111 1111 1111 1111">
+    <label for="celular">Celular para WhatsApp (opcional)</label>
+    <input id="celular" type="tel" autocomplete="tel" placeholder="51999111222">
+    <p id="pago-msg" class="form-msg" role="status"></p>
+    <button id="btn-pagar" class="btn btn-primary block" type="button">Pagar ahora</button>
+  </dialog>
+
+  <dialog id="dlg-admin" aria-labelledby="t-admin">
+    <div class="dlg-head"><h2 id="t-admin">Panel de ventas</h2><button class="icon-btn" type="button" data-dlg-close aria-label="Cerrar">✕</button></div>
+    <div class="row2">
+      <div><label for="desde">Desde</label><input id="desde" type="date"></div>
+      <div><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
+    </div>
+    <button id="btn-reporte" class="btn btn-primary block" type="button">Generar reporte</button>
+    <div id="kpis" class="kpis"></div>
+    <hr>
+    <h3>Cambiar estado de un pedido</h3>
+    <div class="row2">
+      <div><label for="ped-id">N.º interno</label><input id="ped-id" type="number" min="1000" placeholder="1000"></div>
+      <div><label for="ped-estado">Nuevo estado</label>
+        <select id="ped-estado"><option>enviado</option><option>entregado</option><option>anulado</option></select></div>
+    </div>
+    <p id="admin-msg" class="form-msg" role="status"></p>
+    <button id="btn-estado" class="btn btn-ghost block" type="button">Actualizar estado</button>
+  </dialog>
+
+  <button id="chat-fab" class="chat-fab" type="button" aria-label="Abrir asistente">💬</button>
+  <section id="chat" class="chat" aria-label="Asistente" hidden>
+    <div class="chat-head"><span>🤖 Asistente MIS</span><button class="icon-btn" type="button" id="chat-close" aria-label="Cerrar asistente">✕</button></div>
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <div class="chat-form">
+      <label class="sr-only" for="mensaje">Mensaje</label>
+      <input id="mensaje" type="text" placeholder="Escribe: estado de PED-1000…" autocomplete="off">
+      <button id="btn-chat" class="btn btn-primary" type="button">Enviar</button>
+    </div>
+  </section>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

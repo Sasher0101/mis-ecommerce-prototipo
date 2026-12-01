@@ -1,0 +1,13 @@
+Funciones analizadas: 64
+Complejidad maxima: 9
+Promedio: 3.09
+  9  src/validators.js:8  Function 'passwordProblems'
+  9  src/services/orders.js:23  Function 'create'
+  8  src/services/auth.js:35  Function 'login'
+  6  src/services/chatbot.js:4  Function 'reply'
+  6  src/services/cart.js:10  Function 'add'
+  5  src/services/orders.js:92  Async function 'pay'
+  5  src/services/auth.js:12  Function 'register'
+  5  src/gateway.js:4  Async method 'charge'
+  5  src/app.js:14  Function 'createApp'
+  5  public/app.js:221  Async function 'pay'

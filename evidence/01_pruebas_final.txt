@@ -1,0 +1,124 @@
+PASS tests/integration/flujos.test.js
+  CP-F04 Búsqueda de productos (API)
+    ✓ producto existente devuelve resultados (106 ms)
+    ✓ producto inexistente devuelve lista vacía (8 ms)
+    ✓ búsqueda vacía devuelve todo el catálogo (5 ms)
+    ✓ detalle de producto y 404 (10 ms)
+  CP-F05 / CP-F06 Pedido y pago (API)
+    ✓ crear pedido devuelve 201, número y estado pendiente de pago (211 ms)
+    ✓ tarjeta aprobada: pasa a pagado y envía WhatsApp (148 ms)
+    ✓ tarjeta rechazada: el pedido sigue pendiente (168 ms)
+    ✓ pasarela sin respuesta: 503, pedido conservado y reintento posible (2197 ms)
+    ✓ si WhatsApp falla, el pago se confirma igual y el mensaje queda en cola (177 ms)
+  CP-F10 Reporte por API y control de acceso
+    ✓ el administrador consulta ventas; el cliente recibe 403; sin sesión 401 (254 ms)
+  Chatbot por API
+    ✓ requiere sesión y responde (183 ms)
+
+PASS tests/unit/orders.test.js
+  CP-F05 Creación de pedidos (tabla de decisión)
+    ✓ producto disponible + dirección + delivery válido → pedido registrado (132 ms)
+    ✓ carrito vacío → rechazado (134 ms)
+    ✓ delivery sin dirección → rechazado (111 ms)
+    ✓ método de entrega desconocido → rechazado (132 ms)
+    ✓ recojo en tienda no exige dirección (125 ms)
+    ✓ crear el pedido descuenta el stock (125 ms)
+  CP-F07 Transición de estados del pedido
+    ✓ recorre registrado → pagado → enviado → entregado (117 ms)
+    ✓ bloquea la transición inválida registrado → enviado (114 ms)
+    ✓ bloquea la transición inválida registrado → entregado (124 ms)
+    ✓ un pedido entregado no puede anularse (114 ms)
+    ✓ anular un pedido devuelve el stock (101 ms)
+    ✓ un cliente no puede cambiar estados (95 ms)
+    ✓ no se puede pagar dos veces el mismo pedido (84 ms)
+
+PASS tests/nonfunctional/seguridad.test.js
+  CP-N03 Entradas maliciosas (inyección SQL y XSS)
+    ✓ login con carga SQL "' OR '1'='1" no autentica (12 ms)
+    ✓ login con carga SQL "admin'--" no autentica (5 ms)
+    ✓ login con carga SQL "1; DROP TABLE usuarios;--" no autentica (4 ms)
+    ✓ búsqueda con carga SQL "' OR '1'='1" se trata como texto literal (4 ms)
+    ✓ búsqueda con carga SQL "admin'--" se trata como texto literal (15 ms)
+    ✓ búsqueda con carga SQL "1; DROP TABLE usuarios;--" se trata como texto literal (7 ms)
+    ✓ el nombre con script "<script>alert(1)</script>" se guarda neutralizado (81 ms)
+    ✓ el nombre con script ""><img src=x onerror=alert(1)>" se guarda neutralizado (76 ms)
+    ✓ un JSON mal formado devuelve 400 y no expone la traza (4 ms)
+    ✓ cuerpo demasiado grande se rechaza (4 ms)
+    ✓ las respuestas incluyen cabeceras de protección y no revelan el framework (3 ms)
+  CP-N04 Acceso a pedidos de otro cliente (IDOR)
+    ✓ modificar el identificador en la dirección devuelve 403 (421 ms)
+  Autenticación
+    ✓ rutas protegidas sin token devuelven 401 (95 ms)
+    ✓ el bloqueo por intentos fallidos responde 429 (505 ms)
+
+PASS tests/unit/services.test.js
+  CP-F08 Mensaje de WhatsApp
+    ✓ incluye el número de pedido y el total correctos (1 ms)
+    ✓ si el cliente de WhatsApp falla, el mensaje queda en cola y luego se reenvía (1 ms)
+  CP-F09 Chatbot
+    ✓ responde con el estado correcto de un pedido propio (105 ms)
+    ✓ ante una pregunta fuera de alcance deriva a un asesor (86 ms)
+    ✓ no revela pedidos de otro cliente (143 ms)
+    ✓ mensaje vacío (115 ms)
+    ✓ responde por el horario de atención (91 ms)
+  CP-F10 Reportes de ventas (valores límite de fechas)
+    ✓ rango sin pedidos devuelve cero (42 ms)
+    ✓ el total coincide con los pedidos pagados del rango y excluye los no pagados (87 ms)
+    ✓ rango invertido y fechas con formato incorrecto se rechazan (53 ms)
+    ✓ un cliente no puede ver reportes (85 ms)
+
+PASS tests/unit/auth.test.js
+  CP-F01 / CP-F02 Registro de clientes
+    ✓ CP-F01: registro con datos válidos crea la cuenta (42 ms)
+    ✓ CP-F02: correo sin arroba se rechaza y no crea cuenta (3 ms)
+    ✓ contraseña débil se rechaza (4 ms)
+    ✓ correo duplicado se rechaza (44 ms)
+    ✓ la contraseña se guarda con hash y sal (40 ms)
+    ✓ el nombre se guarda escapado (40 ms)
+  Inicio de sesión
+    ✓ credenciales correctas devuelven token (107 ms)
+    ✓ credenciales incorrectas se rechazan (90 ms)
+    ✓ la cuenta se bloquea tras los intentos fallidos permitidos (266 ms)
+    ✓ un token desconocido no autentica (43 ms)
+
+PASS tests/unit/cart.test.js
+  CP-F03 Carrito: valores límite de cantidad
+    ✓ acepta 1 unidad (10 ms)
+    ✓ acepta la cantidad máxima permitida (10) (1 ms)
+    ✓ rechaza 11 unidades (una por encima del máximo) (2 ms)
+    ✓ rechaza 0, negativos y decimales (2 ms)
+    ✓ rechaza una unidad por encima del inventario (stock 4 → pide 5) (1 ms)
+    ✓ producto sin stock no se puede agregar (1 ms)
+    ✓ producto inexistente (1 ms)
+    ✓ el máximo cuenta lo ya agregado al carrito (1 ms)
+    ✓ el total se calcula con dos decimales
+    ✓ cada cliente tiene su propio carrito
+    ✓ quitar una línea actualiza el total y falla si no existe (1 ms)
+
+PASS tests/unit/validators.test.js
+  Validadores (partición de equivalencia)
+    ✓ correo válido: ana@correo.com (1 ms)
+    ✓ correo válido: a.b-c@dominio.pe
+    ✓ correo válido: x@y.co
+    ✓ correo inválido: "anacorreo.com"
+    ✓ correo inválido: "ana@"
+    ✓ correo inválido: "@correo.com"
+    ✓ correo inválido: "ana@correo" (1 ms)
+    ✓ correo inválido: "ana @correo.com"
+    ✓ correo inválido: ""
+    ✓ correo inválido: null
+    ✓ correo inválido: undefined
+    ✓ correo inválido: 42
+    ✓ correo de más de 254 caracteres se rechaza (valor límite)
+    ✓ correo de exactamente 254 caracteres es válido y de 255 es inválido (valor límite) (1 ms)
+    ✓ contraseña que cumple la política
+    ✓ contraseña de 7 caracteres falla y de 8 pasa (valor límite) (1 ms)
+    ✓ contraseña sin mayúscula, minúscula o número
+    ✓ escapeHtml neutraliza etiquetas
+    ✓ la cantidad máxima por producto es 10 (1 ms)
+
+Test Suites: 7 passed, 7 total
+Tests:       89 passed, 89 total
+Snapshots:   0 total
+Time:        9.079 s
+Ran all test suites.

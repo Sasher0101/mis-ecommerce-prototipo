@@ -1,0 +1,173 @@
+[
+  {
+    "id": "M01",
+    "archivo": "src/validators.js",
+    "descripcion": "límite de longitud de contraseña",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toContain(expected) // indexOf"
+    ]
+  },
+  {
+    "id": "M02",
+    "archivo": "src/validators.js",
+    "descripcion": "límite de longitud de correo",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ]
+  },
+  {
+    "id": "M03",
+    "archivo": "src/services/cart.js",
+    "descripcion": "máximo por producto",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: Máximo 10 unidades por producto"
+    ]
+  },
+  {
+    "id": "M04",
+    "archivo": "src/services/cart.js",
+    "descripcion": "tope por inventario",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: Solo hay 4 unidades disponibles"
+    ]
+  },
+  {
+    "id": "M05",
+    "archivo": "src/services/orders.js",
+    "descripcion": "pago solo si está registrado",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).rejects.toThrow(expected)"
+    ]
+  },
+  {
+    "id": "M06",
+    "archivo": "src/services/orders.js",
+    "descripcion": "transición registrado→enviado",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toThrow(expected)"
+    ]
+  },
+  {
+    "id": "M07",
+    "archivo": "src/services/orders.js",
+    "descripcion": "control de acceso a pedidos",
+    "killed": true,
+    "failed": 8,
+    "failures": [
+      "Error: No puedes ver pedidos de otro cliente",
+      "Error: No puedes ver pedidos de otro cliente",
+      "Error: No puedes ver pedidos de otro cliente",
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Error: No puedes ver pedidos de otro cliente"
+    ]
+  },
+  {
+    "id": "M08",
+    "archivo": "src/services/orders.js",
+    "descripcion": "rechazo de pago",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ]
+  },
+  {
+    "id": "M09",
+    "archivo": "src/services/orders.js",
+    "descripcion": "devolución de stock al anular",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ]
+  },
+  {
+    "id": "M10",
+    "archivo": "src/services/auth.js",
+    "descripcion": "bloqueo por intentos",
+    "killed": true,
+    "failed": 2,
+    "failures": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Error: expect(received).toThrow(expected)"
+    ]
+  },
+  {
+    "id": "M11",
+    "archivo": "src/services/auth.js",
+    "descripcion": "escape del nombre",
+    "killed": true,
+    "failed": 3,
+    "failures": [
+      "Error: expect(received).not.toMatch(expected)",
+      "Error: expect(received).not.toMatch(expected)",
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ]
+  },
+  {
+    "id": "M12",
+    "archivo": "src/services/reports.js",
+    "descripcion": "rango de fechas",
+    "killed": true,
+    "failed": 3,
+    "failures": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Error: La fecha inicial es posterior a la final",
+      "Error: La fecha inicial es posterior a la final"
+    ]
+  },
+  {
+    "id": "M13",
+    "archivo": "src/services/reports.js",
+    "descripcion": "solo pedidos pagados en reportes",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toMatchObject(expected)"
+    ]
+  },
+  {
+    "id": "M14",
+    "archivo": "src/services/chatbot.js",
+    "descripcion": "equivalente (no cambia el comportamiento)",
+    "killed": false,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "id": "M15",
+    "archivo": "src/services/whatsapp.js",
+    "descripcion": "cola de reintentos de WhatsApp",
+    "killed": true,
+    "failed": 2,
+    "failures": [
+      "Error: expect(received).toHaveLength(expected)",
+      "Error: expect(received).toHaveLength(expected)"
+    ]
+  },
+  {
+    "id": "M16",
+    "archivo": "src/app.js",
+    "descripcion": "cabecera X-Frame-Options",
+    "killed": true,
+    "failed": 1,
+    "failures": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "fallos": 28,
+  "grupos": [
+    {
+      "grupo": 1,
+      "fallos": 9,
+      "mutantes": "M01, M05, M06, M10, M11, M13, M15",
+      "ejemplo": "Error: expect(received).toContain(expected) // indexOf"
+    },
+    {
+      "grupo": 2,
+      "fallos": 11,
+      "mutantes": "M02, M07, M08, M09, M10, M11, M12, M16",
+      "ejemplo": "Error: expect(received).toBe(expected) // Object.is equality"
+    },
+    {
+      "grupo": 3,
+      "fallos": 1,
+      "mutantes": "M03",
+      "ejemplo": "Error: Máximo 10 unidades por producto"
+    },
+    {
+      "grupo": 4,
+      "fallos": 1,
+      "mutantes": "M04",
+      "ejemplo": "Error: Solo hay 4 unidades disponibles"
+    },
+    {
+      "grupo": 5,
+      "fallos": 4,
+      "mutantes": "M07",
+      "ejemplo": "Error: No puedes ver pedidos de otro cliente"
+    },
+    {
+      "grupo": 6,
+      "fallos": 2,
+      "mutantes": "M12",
+      "ejemplo": "Error: La fecha inicial es posterior a la final"
+    }
+  ]
+}

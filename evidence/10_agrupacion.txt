@@ -1,0 +1,11 @@
+Fallos analizados: 28; grupos: 6
+┌─────────┬───────┬────────┬──────────────────────────────────────────┬────────────────────────────────────────────────────────────────┐
+│ (index) │ grupo │ fallos │ mutantes                                 │ ejemplo                                                        │
+├─────────┼───────┼────────┼──────────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ 0       │ 1     │ 9      │ 'M01, M05, M06, M10, M11, M13, M15'      │ 'Error: expect(received).toContain(expected) // indexOf'       │
+│ 1       │ 2     │ 11     │ 'M02, M07, M08, M09, M10, M11, M12, M16' │ 'Error: expect(received).toBe(expected) // Object.is equality' │
+│ 2       │ 3     │ 1      │ 'M03'                                    │ 'Error: Máximo 10 unidades por producto'                       │
+│ 3       │ 4     │ 1      │ 'M04'                                    │ 'Error: Solo hay 4 unidades disponibles'                       │
+│ 4       │ 5     │ 4      │ 'M07'                                    │ 'Error: No puedes ver pedidos de otro cliente'                 │
+│ 5       │ 6     │ 2      │ 'M12'                                    │ 'Error: La fecha inicial es posterior a la final'              │
+└─────────┴───────┴────────┴──────────────────────────────────────────┴────────────────────────────────────────────────────────────────┘

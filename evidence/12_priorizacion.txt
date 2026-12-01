@@ -1,0 +1,13 @@
+Archivos cambiados: src/services/orders.js
+┌─────────┬─────────────────────────────────────────┬──────────┬─────────┐
+│ (index) │ test                                    │ afectado │ puntaje │
+├─────────┼─────────────────────────────────────────┼──────────┼─────────┤
+│ 0       │ 'tests/nonfunctional/seguridad.test.js' │ true     │ 7.5     │
+│ 1       │ 'tests/integration/flujos.test.js'      │ true     │ 5       │
+│ 2       │ 'tests/unit/orders.test.js'             │ true     │ 5       │
+│ 3       │ 'tests/unit/services.test.js'           │ true     │ 5       │
+│ 4       │ 'tests/unit/auth.test.js'               │ false    │ 1.6     │
+│ 5       │ 'tests/unit/cart.test.js'               │ false    │ 1.2     │
+│ 6       │ 'tests/unit/validators.test.js'         │ false    │ 0.8     │
+└─────────┴─────────────────────────────────────────┴──────────┴─────────┘
+Seleccionadas: 4 de 7

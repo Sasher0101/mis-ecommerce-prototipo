@@ -1,0 +1,4 @@
+Hallazgos antes: 6
+Hallazgos después de la corrección automática: 4
+Pruebas en verde: se conservan las correcciones.
+{"antes":6,"despues":4,"conservada":true}

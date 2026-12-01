@@ -1,0 +1,16 @@
+$ curl -s localhost:3300/api/productos?q=mouse
+[{"id":2,"name":"Mouse inalámbrico Logitech","category":"Accesorios","price":59.9,"stock":40}]
+$ POST /api/clientes (correo invalido)
+{"codigo":"EMAIL_INVALIDO","mensaje":"El correo no tiene un formato válido"}
+$ POST /api/clientes (valido)
+{"id":2,"email":"ana@correo.com","name":"Ana","role":"cliente"}
+$ POST /api/carrito (11 unidades)
+{"codigo":"CANTIDAD_MAXIMA","mensaje":"Máximo 10 unidades por producto"}
+$ POST /api/pedidos
+{"id": 1000, "number": "PED-1000", "total": 119.8, "status": "registrado", "label": "pendiente de pago"}
+$ POST /api/pedidos/1000/pago (tarjeta aprobada)
+{"status": "pagado", "notificacion": {"sent": true, "message": "Hola. Tu pedido PED-1000 fue confirmado. Total: S/ 119.80. Gracias por tu compra."}}
+$ POST /api/chatbot
+{"answer":"Tu pedido PED-1000 está pagado.","handoff":false}
+$ GET /api/pedidos/1000 con otro cliente (IDOR)
+{"codigo":"ACCESO_DENEGADO","mensaje":"No puedes ver pedidos de otro cliente"} [HTTP 403]

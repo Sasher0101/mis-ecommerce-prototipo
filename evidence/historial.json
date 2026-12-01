@@ -1,0 +1,9 @@
+{
+  "tests/nonfunctional/seguridad.test.js": { "ejecuciones": 2, "fallos": 1 },
+  "tests/unit/orders.test.js": { "ejecuciones": 2, "fallos": 0 },
+  "tests/integration/flujos.test.js": { "ejecuciones": 2, "fallos": 0 },
+  "tests/unit/auth.test.js": { "ejecuciones": 2, "fallos": 0 },
+  "tests/unit/cart.test.js": { "ejecuciones": 2, "fallos": 0 },
+  "tests/unit/services.test.js": { "ejecuciones": 2, "fallos": 0 },
+  "tests/unit/validators.test.js": { "ejecuciones": 2, "fallos": 0 }
+}

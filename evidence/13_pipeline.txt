@@ -1,0 +1,9 @@
+Etapa 1 | Commit y build                     | APROBADA |    0.8 s
+Etapa 2 | Análisis estático (puerta 1)     | APROBADA |    1.7 s
+Etapa 3 | Pruebas unitarias + cobertura      | APROBADA |    4.9 s
+Etapa 4 | Pruebas de integración (puerta 2) | APROBADA |    4.4 s
+Etapa 5 | Despliegue en entorno de pruebas   | APROBADA |    2.0 s
+Etapa 6 | Pruebas E2E y de regresión        | APROBADA |    5.2 s
+Etapa 7 | Rendimiento y seguridad (puerta 3) | APROBADA |   28.0 s
+Etapa 8 | Reporte y lanzamiento              | APROBADA |    8.8 s
+Tiempo total del pipeline: 55.8 s

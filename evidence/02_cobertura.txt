@@ -1,0 +1,32 @@
+PASS tests/integration/flujos.test.js
+PASS tests/unit/orders.test.js
+PASS tests/nonfunctional/seguridad.test.js
+PASS tests/unit/services.test.js
+PASS tests/unit/auth.test.js
+PASS tests/unit/cart.test.js
+PASS tests/unit/validators.test.js
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |    96.9 |    89.54 |   94.44 |   97.79 |                   
+ src            |   94.82 |       82 |   88.57 |   96.73 |                   
+  app.js        |   94.93 |    80.95 |   86.36 |   95.31 | 61,71,84          
+  errors.js     |     100 |      100 |     100 |     100 |                   
+  gateway.js    |   83.33 |       75 |      80 |     100 | 5,7               
+  store.js      |     100 |      100 |     100 |     100 |                   
+  validators.js |     100 |    85.71 |     100 |     100 | 11-13             
+ src/services   |   98.06 |     93.2 |   98.18 |   98.33 |                   
+  auth.js       |     100 |     92.3 |     100 |     100 | 36,41             
+  cart.js       |     100 |      100 |     100 |     100 |                   
+  catalog.js    |   92.85 |      100 |   83.33 |    90.9 | 5                 
+  chatbot.js    |     100 |       90 |     100 |     100 | 5                 
+  orders.js     |   96.82 |    88.23 |     100 |   98.14 | 35                
+  reports.js    |     100 |      100 |     100 |     100 |                   
+  whatsapp.js   |   93.33 |      100 |     100 |   93.33 | 23                
+----------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 7 passed, 7 total
+Tests:       89 passed, 89 total
+Snapshots:   0 total
+Time:        9.634 s
+Ran all test suites.

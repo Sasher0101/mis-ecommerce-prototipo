@@ -1,0 +1,4 @@
+tests/nonfunctional/seguridad.test.js
+tests/integration/flujos.test.js
+tests/unit/orders.test.js
+tests/unit/services.test.js

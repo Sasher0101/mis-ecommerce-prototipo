@@ -1,0 +1,10 @@
+
+/home/claude/mis-ecommerce/src/services/orders.js
+  100:14  error  'err' is defined but never used  no-unused-vars
+
+/home/claude/mis-ecommerce/src/services/whatsapp.js
+  11:14  error  'err' is defined but never used  no-unused-vars
+  22:16  error  'err' is defined but never used  no-unused-vars
+
+✖ 3 problems (3 errors, 0 warnings)
+

@@ -1,0 +1,35 @@
+name: ci-mis-ecommerce
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 1. Build y dependencias
+        run: npm ci
+      - name: 2. Análisis estático (puerta 1)
+        run: npm run lint && npx jscpd src --min-lines 5 --threshold 5
+      - name: 3. Pruebas unitarias y cobertura
+        run: npx jest tests/unit --runInBand --coverage
+      - name: 4. Pruebas de integración (puerta 2)
+        run: npm run test:integration
+      - name: 5. Despliegue en entorno de pruebas
+        run: |
+          PORT=3200 node src/server.js &
+          sleep 2 && curl -sf http://127.0.0.1:3200/api/salud
+      - name: 6. Regresión (funcional y no funcional)
+        run: npx jest tests/nonfunctional tests/integration --runInBand
+      - name: 7. Rendimiento y seguridad (puerta 3)
+        run: NOMINAL_SECONDS=10 STAGE_SECONDS=3 node tools/load-test.js && npm audit --omit=dev
+      - name: 8. Reporte
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia
+          path: evidence/
